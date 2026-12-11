@@ -83,7 +83,7 @@ if ($vaults.Count -eq 1) {
     $vault = Read-Host "    Chemin de ton coffre Obsidian (vide = passer)"
 }
 if ($vault) {
-    & $shim connect obsidian --path "$vault"
+    & $shim connect --path "$vault" obsidian
     if ($LASTEXITCODE -eq 0) { Ok "Obsidian connecte : $vault" } else { Warn "Connexion Obsidian echouee (voir message ci-dessus)" }
 } else { Warn "Obsidian passe" }
 
